@@ -1,0 +1,12 @@
+ # Flask API와 MySQL 연결에 필요한 라이브러리.
+Flask==3.1.2
+PyMySQL==1.1.2
+python-dotenv==1.1.1
+# PyMySQL RSA authentication (caching_sha2_password / sha256_password).
+cryptography>=44,<47
+# 얼굴 검출·정렬과 특징 추출에 필요한 라이브러리.
+insightface==2.1
+onnxruntime==1.32.0
+opencv-python==4.13.0.92
+numpy==2.2.6
+Pillow==13.0.0

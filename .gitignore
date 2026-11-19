@@ -1,0 +1,22 @@
+.venv/
+.venv-windows/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.db
+database/.backups/
+# 로컬 IDE 연결과 실행 경로.
+.idea/
+.run/
+*.log
+*.bak
+backend/models/
+*.key
+*.eml
+*.pem
+*.sqlite
+*.sqlite3
+*.onnx

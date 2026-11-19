@@ -1,0 +1,108 @@
+/* 로그인, 가입, 복구, 서약 화면의 공통 레이아웃과 상태. */
+.account-flow {
+  --account-blue: var(--blue, #315efb);
+  --account-border: var(--border, #e8ebf0);
+  display: grid;
+  grid-template-columns: minmax(310px, 42.96875%) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: #202a3b;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+.account-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  background: var(--navy, #142235);
+  padding: 36px clamp(24px, 4.53vw, 82px) 50px;
+}
+.account-brand-inner { width: 100%; max-width: 500px; display: flex; flex-direction: column; }
+.account-logo { display: block; margin-left: -14px; width: 183px; height: 51px; }
+.account-brand-intro { margin-top: 57px; }
+.account-brand-intro h2 { margin: 0; color: #fff; font-size: clamp(34px, 3.52vw, 48px); font-weight: 700; line-height: 1.42; letter-spacing: -.034em; }
+.account-brand-intro p { margin: 17px 0 0 2px; color: #bdcadc; font-size: 16px; line-height: 24px; letter-spacing: -.034em; }
+.account-scan { display: block; max-width: 100%; height: auto; margin: 46px auto 45px; }
+.account-brand footer { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid #30425c; }
+.account-brand footer strong { color: #cedbf0; font: 700 11px/17px Inter, 'Segoe UI', sans-serif; letter-spacing: 2px; }
+.account-brand footer span { color: #bbcae0; font-size: 13px; line-height: 20px; letter-spacing: -.034em; }
+.account-pane { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 44px clamp(28px, 5vw, 80px); }
+.account-mobile-brand { display: none; }
+.account-content { width: 100%; max-width: 466px; }
+.account-content h1 { margin: 0; font-size: 34px; font-weight: 700; line-height: 49px; letter-spacing: -.034em; color: #202a3b; outline: none; }
+.account-intro > p { margin: 13px 0 0; font-size: 15px; line-height: 25px; letter-spacing: -.034em; color: #63728a; }
+.account-content form { display: flex; flex-direction: column; margin-top: 40px; }
+.account-field { display: block; margin: 0; font-size: 14px; line-height: 21px; letter-spacing: -.034em; font-weight: 500; color: #202a3b; }
+.account-field + .account-field { margin-top: 23px; }
+.account-field input:not([type=checkbox]) {
+  margin-top: 8px; width: 100%; min-width: 0; height: 48px; padding: 11px 15px;
+  border: 1px solid #dfe4ec; border-radius: 7px; background: #fff; color: #202a3b;
+  font: inherit; font-weight: 400; font-size: 14px; letter-spacing: -.035em;
+}
+.account-field input::placeholder { color: #8a96a8; }
+.account-field input:focus-visible { outline: 2px solid var(--account-blue); outline-offset: 1px; }
+.account-flow .account-primary {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px;
+  margin-top: 38px; padding: 12px 16px; border: 0; border-radius: 7px; background: var(--account-blue);
+  color: #fff; font-family: inherit; font-size: 15px; font-weight: 500; line-height: 24px;
+  letter-spacing: -.034em; white-space: normal;
+}
+.account-flow .account-primary:hover:not(:disabled) { background: #294fde; }
+.account-flow .account-primary:disabled { opacity: 1; background: #e4e9f0; color: #69788e; }
+.account-flow .account-link {
+  min-height: 34px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--account-blue); font-family: inherit; font-size: 13px;
+  font-weight: 500; line-height: 20px; letter-spacing: -.034em;
+}
+.account-flow .account-link:hover:not(:disabled) { background: #f4f6fd; box-shadow: none; text-decoration: underline; }
+.account-back, .account-dual-links { margin-top: 20px; display: flex; align-items: center; justify-content: center; }
+.account-dual-links { justify-content: space-around; }
+.account-recover-link { align-self: flex-end; margin: 5px 0 0; }
+.account-flow--login .account-primary { margin-top: 27px; }
+.account-signup-link { display: flex; justify-content: center; align-items: center; gap: 25px; margin-top: 40px; padding-top: 19px; border-top: 1px solid var(--account-border); color: #63728a; font-size: 14px; letter-spacing: -.034em; }
+.account-flow--signup .account-field + .account-field { margin-top: 15px; }
+.account-flow--signup .account-content form { margin-top: 30px; }
+.account-flow--signup .account-primary { margin-top: 43px; }
+.account-status-icon { width: 62px; height: 62px; display: grid; place-items: center; background: #edf1ff; border-radius: 50%; margin-bottom: 29px; }
+.account-status-icon img { display: block; }
+.account-flow--joined .account-primary, .account-flow--resetDone .account-primary { margin-top: 63px; }
+.account-mail-guide { background: #f5f7fc; border-radius: 12px; border: 1px solid var(--account-border); padding: 18px 20px; margin-top: 34px; }
+.account-mail-guide small { display: block; color: #6d7b90; font-size: 12px; font-weight: 500; }
+.account-mail-guide h2 { margin: 5px 0 12px; font-size: 17px; line-height: 1.5; font-weight: 700; }
+.account-mail-guide p { color: #526077; font-size: 14px; line-height: 1.6; }
+.account-mail-guide code { display: block; margin-top: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #405477; word-break: break-all; }
+.account-content form .account-pledge-terms { margin: 0; }
+.account-pledge-terms { display: grid; gap: 21px; padding: 19px 22px; background: #f7f9fc; border: 1px solid var(--account-border); border-radius: 12px; }
+.account-pledge-terms dt { color: #374860; font-size: 14px; line-height: 22px; font-weight: 700; }
+.account-pledge-terms dd { margin: 3px 0 0; font-size: 14px; line-height: 22px; color: #59687d; }
+.account-pledge-check { margin-top: 24px; display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 10px 16px; border: 1px solid var(--account-border); border-radius: 9px; cursor: pointer; }
+.account-pledge-check span { font-size: 15px; line-height: 22px; font-weight: 500; color: #202a3b; }
+.account-pledge-check.checked { border-color: #b5c8fd; background: #edf1ff; }
+.account-pledge-check input[type=checkbox] { appearance: none; flex: none; width: 20px; height: 20px; padding: 0; margin: 0; border-radius: 5px; border: 1px solid #9ba9bd; background: #fff; cursor: pointer; }
+.account-pledge-check input[type=checkbox]:checked { border-color: var(--account-blue); background: var(--account-blue) url('/persona/pledge-check.svg') center/16px 16px no-repeat; }
+.account-flow--pledge .account-primary { margin-top: 24px; }
+.account-error { margin: 16px 0 0; background: #fff2f2; border: 1px solid #f2d0d3; border-radius: 7px; padding: 10px 13px; color: #943541; font-size: 13px; line-height: 1.65; }
+@media (min-width: 1000px) and (min-height: 700px) {
+  .account-pane { padding-left: max(28px, calc(5vw - 6px)); padding-right: calc(5vw + 6px); }
+  .account-flow--login .account-content { transform: translateY(9px); }
+  .account-flow--login .account-content form { margin-top: 44px; }
+  .account-flow--login .account-primary { margin-top: 29px; }
+  .account-flow--signup .account-content { transform: translateY(-22px); }
+  .account-flow--pledge .account-content { transform: translateY(-16px); }
+  .account-flow--joined .account-content, .account-flow--resetDone .account-content { transform: translateY(-30px); }
+}
+@media (max-width: 720px) {
+  .account-flow { grid-template-columns: 1fr; }
+  .account-brand { display: none; }
+  .account-pane { padding: 0 24px 48px; align-items: flex-start; justify-content: center; flex-direction: column; min-height: 100dvh; }
+  .account-mobile-brand { display: block; width: calc(100% + 48px); margin: 0 -24px 36px; padding: 9px 14px; background: var(--navy, #142235); }
+  .account-mobile-brand img { display: block; width: 143px; height: auto; }
+  .account-content { padding: 20px 0; margin: auto; }
+  .account-content h1 { font-size: 29px; line-height: 42px; }
+  .account-field input:not([type=checkbox]) { font-size: 16px; }
+  .account-flow--signup .account-content form, .account-content form { margin-top: 26px; }
+  .account-pledge-terms { padding: 18px; }
+}

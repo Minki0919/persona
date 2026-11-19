@@ -1,0 +1,52 @@
+/* 문서 기본값과 공통 버튼, 입력, 포커스 스타일. */
+:root {
+  font-family: 'Segoe UI', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  color: #202a3b;
+  background: #f5f6f8;
+  font-synthesis: none;
+  line-height: 1.6;
+  --blue: #315efb;
+  --navy: #142235;
+  --muted: #778293;
+  --border: #e8ebf0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 10px 18px; border: 1px solid transparent; border-radius: 7px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s, box-shadow .18s; white-space: nowrap; }
+button:hover:not(:disabled) { background: #244de0; box-shadow: 0 3px 8px #315efb20; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.secondary { background: #fff; border-color: #dce1e8; color: #516075; }
+button.secondary:hover:not(:disabled) { background: #f1f4f9; box-shadow: none; }
+button.icon-button { width: 34px; min-height: 34px; padding: 7px; background: transparent; color: #788395; border-radius: 6px; }
+button.icon-button:hover:not(:disabled) { color: var(--blue); background: #edf1ff; box-shadow: none; }
+button.danger:hover:not(:disabled) { color: #c33f4b; background: #fff0f1; }
+svg { flex-shrink: 0; vertical-align: middle; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #8fa9ff; outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 29px; letter-spacing: -1.2px; font-weight: 700; line-height: 1.45; }
+h2 { font-size: 17px; font-weight: 700; letter-spacing: -.55px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+label { display: block; font-size: 12px; font-weight: 500; color: #546176; }
+input:not([type=checkbox]) { display: block; width: 100%; min-width: 0; height: 43px; border: 1px solid #e0e5ed; border-radius: 6px; padding: 10px 12px; color: #28354a; background: white; font-size: 13px; transition: border-color .18s, box-shadow .18s; }
+input::placeholder { color: #a5adba; }
+input:hover:not(:disabled) { border-color: #b7c6e0; }
+input:focus { border-color: #7b9bff; outline: none; box-shadow: 0 0 0 3px #315efb0d; }
+input:disabled { background: #f8f9fb; }
+input[type=checkbox] { accent-color: var(--blue); width: 15px; height: 15px; }
+.notice { padding: 13px 16px; border: 1px solid #dde4f7; background: #f0f4ff; border-radius: 7px; font-size: 12px; margin-bottom: 18px; overflow-wrap: anywhere; }
+.notice.error { color: #ac4352; background: #fff4f5; border-color: #f6dfe3; }
+.brand { display: flex; align-items: center; gap: 11px; color: #17263b; font-size: 28px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; }
+.brand-dot { color: #7a97ff; }
+.brand-mark { display: grid; grid-template-columns: repeat(2, 10px); gap: 3px; transform: rotate(-8deg); }
+.brand-mark i { width: 10px; height: 10px; background: #6385ff; border-radius: 2px; }
+.brand-mark i:nth-child(2) { opacity: .55; }
+.brand-mark i:nth-child(3) { opacity: .8; }
+.brand-mark i:nth-child(4) { border-radius: 2px 2px 7px 2px; }
+.loading { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; color: #8a96a8; font-size: 12px; }
+.loading-bar { width: 120px; height: 3px; background: #dfe6ff; border-radius: 3px; overflow: hidden; }
+.loading-bar:after { display: block; content: ''; height: 100%; width: 40%; background: var(--blue); animation: loading-slide 1.1s infinite alternate ease-in-out; }
+@keyframes loading-slide { to { transform: translateX(180%); } }
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
